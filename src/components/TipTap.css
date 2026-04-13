@@ -1,0 +1,256 @@
+@reference "tailwindcss";
+
+/* ============================================================
+   Word-Like Resume Editor — TipTap Styles (Tailwind + custom)
+   ============================================================ */
+
+/* ---------- Editor wrapper (dark grey canvas like MS Word) --- */
+.editor-root {
+  @apply bg-[#525659] min-h-screen flex flex-col;
+}
+
+/* ---------- Toolbar ----------------------------------------- */
+.editor-toolbar {
+  @apply sticky top-0 z-50 bg-[#f3f3f3] border-b border-gray-300
+         flex flex-wrap items-center gap-1 px-3 py-1.5 shadow-sm;
+}
+
+.toolbar-group {
+  @apply flex items-center gap-0.5;
+}
+
+.toolbar-divider {
+  @apply w-px h-6 bg-gray-300 mx-1;
+}
+
+/* Toolbar buttons */
+.editor-toolbar button,
+.editor-toolbar select {
+  @apply bg-white border border-gray-300 text-gray-700
+         px-2 py-1 text-xs rounded cursor-pointer
+         hover:bg-gray-100 active:scale-95 transition-all duration-100;
+  font-family: inherit;
+}
+
+.editor-toolbar button.is-active {
+  @apply bg-blue-100 border-blue-400 text-blue-700;
+}
+
+.editor-toolbar select {
+  @apply pr-5 appearance-none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23666'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 6px center;
+}
+
+.editor-toolbar .action-btn {
+  @apply bg-blue-600 text-white border-blue-600 font-medium
+         hover:bg-blue-700;
+}
+
+.editor-toolbar .action-btn-green {
+  @apply bg-green-600 text-white border-green-600 font-medium
+         hover:bg-green-700;
+}
+
+.editor-toolbar .color-input-wrapper {
+  @apply relative inline-flex items-center;
+}
+
+.editor-toolbar .color-swatch {
+  @apply w-6 h-6 rounded border border-gray-300 cursor-pointer;
+  padding: 0;
+}
+
+.editor-toolbar input[type="color"] {
+  @apply w-6 h-6 p-0 border border-gray-300 rounded cursor-pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.editor-toolbar input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 1px;
+}
+
+.editor-toolbar input[type="color"]::-webkit-color-swatch {
+  border: none;
+  border-radius: 2px;
+}
+
+/* ---------- Page canvas ------------------------------------- */
+.page-canvas {
+  @apply flex-1 flex flex-col items-center py-8 px-4;
+}
+
+/* A4 page simulation */
+.resume-page {
+  @apply bg-white shadow-2xl relative;
+  width: 210mm;
+  min-height: 297mm;
+  padding: 20mm 20mm 25mm 20mm;
+  margin-bottom: 12px;
+}
+
+/* Page number indicator */
+.resume-page::after {
+  content: '';
+  display: block;
+}
+
+/* Visual page separator between pages */
+.page-separator {
+  @apply w-[210mm] h-3 bg-[#525659] flex-shrink-0;
+}
+
+/* ---------- ProseMirror (TipTap content) -------------------- */
+.ProseMirror {
+  outline: none;
+  min-height: 257mm; /* 297 - 20 - 20 padding */
+  font-family: 'Times New Roman', 'Georgia', serif;
+  font-size: 11pt;
+  line-height: 1.4;
+  color: #000;
+}
+
+.ProseMirror:focus {
+  outline: none;
+}
+
+/* Headings */
+.ProseMirror h1 {
+  font-size: 20pt;
+  font-weight: 700;
+  color: #000;
+  text-align: center;
+  margin: 0 0 2px 0;
+  line-height: 1.2;
+}
+
+.ProseMirror h2 {
+  font-size: 12pt;
+  font-weight: 700;
+  color: #000;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 2px solid #000;
+  padding-bottom: 2px;
+  margin: 14px 0 6px 0;
+  line-height: 1.3;
+}
+
+.ProseMirror h3 {
+  font-size: 11pt;
+  font-weight: 600;
+  color: #000;
+  margin: 8px 0 2px 0;
+  line-height: 1.3;
+}
+
+/* Paragraphs */
+.ProseMirror p {
+  margin: 1px 0;
+  line-height: 1.4;
+}
+
+/* Tables (used for entry rows: title | date) */
+.ProseMirror table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 4px 0 0 0;
+}
+
+.ProseMirror td {
+  padding: 0;
+  vertical-align: top;
+  border: none;
+}
+
+.ProseMirror td:last-child {
+  text-align: right;
+  white-space: nowrap;
+  width: 1%;
+}
+
+/* Lists */
+.ProseMirror ul,
+.ProseMirror ol {
+  margin: 4px 0;
+  padding-left: 20px;
+}
+
+.ProseMirror li {
+  margin: 1px 0;
+}
+
+/* Horizontal rule */
+.ProseMirror hr {
+  border: none;
+  border-top: 1px solid #ccc;
+  margin: 6px 0;
+}
+
+/* Links */
+.ProseMirror a {
+  color: #0563c1;
+  text-decoration: underline;
+}
+
+/* Blockquote */
+.ProseMirror blockquote {
+  border-left: 3px solid #ccc;
+  padding-left: 12px;
+  margin: 8px 0;
+  color: #555;
+}
+
+/* Text alignment via TipTap extension */
+.ProseMirror [style*="text-align: center"] { text-align: center; }
+.ProseMirror [style*="text-align: right"] { text-align: right; }
+.ProseMirror [style*="text-align: justify"] { text-align: justify; }
+
+/* ---------- Import file input ------------------------------- */
+.hidden-file-input {
+  @apply hidden;
+}
+
+/* ---------- Print ------------------------------------------- */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0; /* Removes browser headers, footers, and default margins */
+  }
+
+  html, body {
+    width: 210mm;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .editor-toolbar,
+  .page-separator {
+    display: none !important;
+  }
+
+  .editor-root {
+    background: white !important;
+    min-height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .page-canvas {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .resume-page {
+    box-shadow: none !important;
+    margin: 0 !important;
+    padding: 15mm 20mm !important; /* Proper internal padding that doesn't overflow physical A4 */
+    min-height: auto !important;
+    height: auto !important;
+    page-break-after: auto; /* Prevent forcing an empty second page */
+  }
+}
